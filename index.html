@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创青春·智造工坊——大学生工业家具柔性供应链赋能计划</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: #2c3e50;
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        /* 头部样式 */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .logo span {
+            color: #3498db;
+        }
+        .nav-list {
+            display: flex;
+            gap: 25px;
+        }
+        .nav-list li a {
+            color: #fff;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav-list li a:hover {
+            color: #3498db;
+        }
+        /* 模块通用样式 */
+        .module {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .module-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        /* 图片展示通用样式（产品+调查问卷） */
+        .img-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .img-item {
+            border: 1px solid #eee;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            height: 280px; /* 统一图片展示高度 */
+        }
+        .img-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .img-box {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        /* 合作网站模块 - 仿参考图样式 */
+        .partner-wrap {
+            border-top: 2px solid #0066cc; /* 顶部蓝色边框 */
+        }
+        .partner-logo-list {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px 0;
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .partner-logo-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .partner-logo {
+            width: 60px;
+            height: 60px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .partner-logo-name {
+            font-size: 14px;
+            color: #666;
+        }
+        /* 合作网站表格样式 */
+        .partner-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .partner-table tr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .partner-table tr:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+        .partner-table tr:nth-child(even) {
+            background-color: #fff;
+        }
+        .partner-table tr:hover {
+            background-color: #e6f7ff;
+        }
+        .partner-table td {
+            padding: 12px 15px;
+            font-size: 14px;
+            color: #333;
+        }
+        .partner-table td a {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+        .partner-table td a:hover {
+            color: #0099ff;
+        }
+        /* 工厂环境/生产源头模块 */
+        .factory-img {
+            width: 100%;
+            height: 400px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+        .factory-desc {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+        }
+        /* 合作意向书模块 - 修改为图片展示 */
+        .coop-type {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .coop-item {
+            padding: 10px 20px;
+            border: 1px solid #3498db;
+            border-radius: 4px;
+            color: #3498db;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .coop-item:hover {
+            background-color: #3498db;
+            color: #fff;
+        }
+        /* 合作意向书图片样式 */
+        .coop-agreement-img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin: 0 auto;
+            display: block;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .coop-desc {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        /* 经营中心模块 */
+        .license-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .license-item {
+            height: 150px;
+            background-color: #f5f5f5;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        /* 客服模块 */
+        .service-box {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .service-item {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .service-icon {
+            font-size: 30px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        .service-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .service-desc {
+            color: #666;
+        }
+        /* 目标客群模块 */
+        .customer-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .customer-item {
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .customer-icon {
+            font-size: 28px;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .customer-title {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        /* 底部样式 */
+        footer {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .footer-desc {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #ccc;
+        }
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .nav-list {
+                gap: 15px;
+            }
+            .nav-list li a {
+                font-size: 14px;
+            }
+            .module {
+                padding: 20px;
+            }
+            .service-box {
+                gap: 15px;
+            }
+            .img-item {
+                height: 200px; /* 移动端调低图片高度 */
+            }
+            .partner-logo-list {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            .partner-table td {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+            .coop-agreement-img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">创想家<span>·青春制造</span></a>
+            <ul class="nav-list">
+                <li><a href="#product">产品展示</a></li>
+                <li><a href="#survey">调查问卷</a></li>
+                <li><a href="#factory">工厂环境</a></li>
+                <li><a href="#partner">合作意向书</a></li>
+                <li><a href="#cooperation">合作意向书</a></li>
+                <li><a href="#business">经营中心</a></li>
+                <li><a href="#service">客服中心</a></li>
+                <li><a href="#customer">目标客群</a></li>
+                <li><a href="#source">生产源头</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="container">
+        <!-- 1. 产品展示模块 - 9张创意家具图片 -->
+        <section id="product" class="module">
+            <h2 class="module-title">产品展示</h2>
+            <div class="img-list">
+                <!-- 图片1：小熊沙发 -->
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 2.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+                    </div>
+                </div>
+                <!-- 图片2：鱼形木质柜 -->
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 3.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+                    </div>
+                </div>
+                <!-- 图片3：长颈鹿沙发 -->
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 4.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+                    </div>
+                </div>
+                <!-- 图片4：小羊摆件座椅 -->
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 5.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+                    </div>
+                </div>
+                <!-- 图片5：小狗木质椅 -->
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 6.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+                    </div>
+                </div>
+                <!-- 图片6：米奇手形椅 -->
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 7.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+                    </div>
+                </div>
+                <!-- 图片7：米奇衣帽架 -->
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 8.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+                    </div>
+                </div>
+                <!-- 图片8：章鱼哥边几 -->
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 9.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+                    </div>
+                </div>
+                <!-- 图片9：胖虎茶几 -->
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 10.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 调查问卷模块 - 20张图片展示 -->
+        <section id="survey" class="module">
+            <h2 class="module-title">调查问卷</h2>
+            <div class="img-list">
+                <!-- 调查问卷图片1-20 -->
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('微信图片_20260118195722_46_607.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片1</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('微信图片_20260118195723_47_607.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片2</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('微信图片_20260118195723_48_607.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片3</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('微信图片_20260118195724_49_607.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片4</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('微信图片_20260118195725_50_607.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片5</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('微信图片_20260118195726_51_607.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片6</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('微信图片_20260118195727_52_607.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片7</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('微信图片_20260118195727_53_607.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片8</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('微信图片_20260118195728_54_607.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片9</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 12.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片10</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 13.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片11</span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('图片 14.png');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;">问卷图片12</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 工厂环境模块 -->
+        <section id="factory" class="module">
+            <h2 class="module-title">工厂环境</h2>
+  <div class="img-item">
+                    <div class="img-box" style="background-image: url('c563c40ff5bb4fa784fb76a891705f94.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+                    </div>
+                </div>
+                <div class="img-item">
+                    <div class="img-box" style="background-image: url('efcb45a93e3643ffb81ee039d8b4c949.jpg');">
+                        <span style="background: rgba(0,0,0,0.5);color:#fff;padding:5px 10px;border-radius:3px;"></span>
+            </div>
+        </section>
+
+        <!-- 4. 合作网站模块 - 仿参考图样式重构 -->
+        <section id="partner" class="module">
+            <h2 class="module-title">合作网站</h2>
+            <div class="partner-wrap">
+                <!-- 顶部LOGO展示区 -->
+                <div class="partner-logo-list">
+                    <div class="partner-logo-item">
+                        <div class="partner-logo" style="background-image: url('albb.png');"></div>
+                        <div class="partner-logo-name">阿里巴巴</div>
+                    </div>
+                    <div class="partner-logo-item">
+                        <div class="partner-logo" style="background-image: url('tb.png');"></div>
+                        <div class="partner-logo-name">淘宝</div>
+                    </div>
+                    <div class="partner-logo-item">
+                        <div class="partner-logo" style="background-image: url('dy.png');"></div>
+                        <div class="partner-logo-name">抖音</div>
+                    </div>
+                    <div class="partner-logo-item">
+                        <div class="partner-logo" style="background-image: url('xhs.webp');"></div>
+                        <div class="partner-logo-name">小红书</div>
+                    </div>
+                    <div class="partner-logo-item">
+                        <div class="partner-logo" style="background-image: url('vx.jpg');"></div>
+                        <div class="partner-logo-name">微信小程序</div>
+                    </div>
+                </div>
+                <!-- 下方表格展示区 -->
+                <table class="partner-table">
+                    <tr>
+                        <td>阿里巴巴</td>
+                        <td>浙江杭州</td>
+                        <td><a href="https://www.alibabagroup.com/" target="_blank">https://www.alibabagroup.com/</a></td>
+                    </tr>
+                    <tr>
+                        <td>淘宝</td>
+                        <td>浙江杭州</td>
+                        <td><a href="https://www.taobao.com/" target="_blank">https://www.taobao.com/</a></td>
+                    </tr>
+                    <tr>
+                        <td>抖音</td>
+                        <td>北京海淀</td>
+                        <td><a href="https://www.douyin.com/" target="_blank">https://www.douyin.com/</a></td>
+                    </tr>
+                    <tr>
+                        <td>小红书</td>
+                        <td>上海</td>
+                        <td><a href="https://www.xiaohongshu.com/explore" target="_blank">https://www.xiaohongshu.com/explore</a></td>
+                    </tr>
+                    <tr>
+                        <td>微信小程序</td>
+                        <td>广东广州</td>
+                        <td><a href="https://weixin.qq.com/" target="_blank">https://weixin.qq.com/</a></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. 合作意向书模块 - 修改为图片展示 -->
+        <section id="cooperation" class="module">
+            <h2 class="module-title">合作意向书</h2>
+            <div class="coop-type">
+                <div class="coop-item">经销商加盟</div>
+                <div class="coop-item">企业定制合作</div>
+                <div class="coop-item">供应链合作</div>
+                <div class="coop-item">IP联名合作</div>
+            </div>
+            <!-- 合作意向书图片展示 -->
+            <img src="合作意向书.png" alt="创想家家居合作意向书" class="coop-agreement-img">
+            <p class="coop-desc">
+                如需下载高清版合作意向书，请联系客服：400-123-4567<br>
+                或发送邮件至：coop@cxjqc.com 索取
+            </p>
+        </section>
+
+        <!-- 6. 经营中心模块 -->
+        <section id="business" class="module">
+            <h2 class="module-title">经营中心（营业执照）</h2>
+            <div class="license-list">
+                <div class="img-box" style="background-image: url('依旧营业执照.png');"></div>
+            <div class="license-list">
+                <div class="img-box" style="background-image: url('营业执照.png');"></div>
+            </div>
+            <p style="margin-top:20px;color:#666;">本企业严格遵守《中华人民共和国产品质量法》《家具环保标准GB 18580-2017》等法规标准，秉持“客户至上，品质先行，专业服务，诚信经营”的宗旨，为客户提供合规、优质的工业家具产品。</p>
+        </section>
+
+        <!-- 7. 客服模块 -->
+        <section id="service" class="module">
+            <h2 class="module-title">客服中心</h2>
+            <div class="service-box">
+                <div class="service-item">
+                    <div class="service-icon">📞</div>
+                    <h3 class="service-title">热线咨询</h3>
+                    <p class="service-desc">7×12小时服务</p> <!-- 已删除电话号码 -->
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">💬</div>
+                    <h3 class="service-title">在线客服</h3>
+                    <p class="service-desc">点击右侧悬浮窗<br>实时解答您的疑问</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">✉️</div>
+                    <h3 class="service-title">邮箱反馈</h3>
+                    <p class="service-desc">service@cxjqc.com<br>24小时内回复</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">❓</div>
+                    <h3 class="service-title">常见问题</h3>
+                    <p class="service-desc">点击查看<br>售前/售后高频问题解答</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. 目标客群模块 -->
+        <section id="customer" class="module">
+            <h2 class="module-title">目标客群</h2>
+            <div class="customer-list">
+                <div class="customer-item">
+                    <div class="customer-icon">🏢</div>
+                    <h3 class="customer-title">企业采购</h3>
+                    <p class="service-desc">智能办公家具定制/批量采购</p>
+                </div>
+                <div class="customer-item">
+                    <div class="customer-icon">🏨</div>
+                    <h3 class="customer-title">酒店/餐饮机构</h3>
+                    <p class="service-desc">高端定制家具解决方案</p>
+                </div>
+                <div class="customer-item">
+                    <div class="customer-icon">🛠️</div>
+                    <h3 class="customer-title">家装公司</h3>
+                    <p class="service-desc">环保家居批量供货</p>
+                </div>
+                <div class="customer-item">
+                    <div class="customer-icon">👤</div>
+                    <h3 class="customer-title">个人消费者</h3>
+                    <p class="service-desc">卡通风格/环保家居零售</p>
+                </div>
+                <div class="customer-item">
+                    <div class="customer-icon">🤝</div>
+                    <h3 class="customer-title">经销商</h3>
+                    <p class="service-desc">全品类家具加盟代理</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. 生产源头模块 -->
+        <section id="source" class="module">
+            <h2 class="module-title">生产源头</h2>
+            <div class="factory-img" style="background-image: url('111.png');"></div>
+            <div class="factory-desc">
+                我们的原料供应优先选择环保材料产区，核心供应商均具备FSC森林认证、E0级环保认证等资质，确保原料从源头符合环保标准。设立专门的供应链管理部门，对每一批原料进行环保指标检测与质量溯源，建立原料档案库；仓储环节搭建智能仓储监控系统，定期对原料存储环境进行温湿度检测与防虫防潮处理，严格管控原料损耗与变质风险，从源头保障产品的环保与品质。
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部 -->
+    <footer>
+        <div class="container">
+            <h3>创想家·青春制造—工业家具供应链电商平台</h3>
+            <p class="footer-desc">版权所有 © 2026 创想家家居 保留所有权利 | 经营许可证：XXX-XXXX-XXXX</p>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动高亮
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.module');
+            const navLinks = document.querySelectorAll('.nav-list li a');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = '#' + section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === current) {
+                    link.style.color = '#3498db';
+                } else {
+                    link.style.color = '#fff';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
